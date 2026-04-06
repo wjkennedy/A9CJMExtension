@@ -1,0 +1,23 @@
+{
+  "name": "jira-full-page-ui-kit",
+  "title": "Jira full page UI Kit",
+  "description": "Template for Jira full page module for UI Kit",
+  "link": "https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-full-page/",
+  "version": "1.2.10",
+  "main": "index.js",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "lint": "eslint src/**/*"
+  },
+  "devDependencies": {
+    "eslint": "^8.56.0",
+    "eslint-plugin-react-hooks": "^4.6.0"
+  },
+  "dependencies": {
+    "@forge/bridge": "5.15.0",
+    "@forge/react": "11.14.0",
+    "@forge/resolver": "1.7.1",
+    "react": "^18.2.0"
+  }
+}

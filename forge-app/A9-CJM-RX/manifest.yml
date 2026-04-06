@@ -1,0 +1,21 @@
+modules:
+  jira:fullPage:
+    - key: a9-cjm-rx-hello-world-full-page
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: A9 CJM RX
+      routePrefix: hello-world
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/2f7de594-d07e-4ddd-aed9-51f48698fb81

@@ -1,0 +1,26 @@
+modules:
+  jira:issuePanel:
+    - key: cjm-journey-panel
+      function: ui
+      title: Customer Journey
+  webtrigger:
+    - key: cjm-notify
+      function: notify
+      description: Receives CJM submission notifications
+app:
+  id: ari:cloud:ecosystem::app/d81e7e6c-c2f3-4ab3-ae9a-1349476265e3
+  runtime:
+    name: nodejs22.x
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:issue-details:jira
+    - read:issue-property:jira
+    - write:issue-property:jira
+    - read:attachment:jira
+    - write:attachment:jira
+
+resources:
+  - key: main
+    path: src/frontend/index.jsx

@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Customer Journey Mapper",
+  "version": "0.1.0",
+  "description": "Capture user journeys across sites with events, network traces (HAR), screenshots, and export to JSON/Jira.",
+  "action": {
+    "default_title": "Customer Journey Mapper",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "devtools_page": "devtools.html",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "cjm@example.com",
+      "strict_min_version": "109.0"
+    }
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "downloads",
+    "webRequest",
+    "activeTab",
+    "notifications"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["*.json"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

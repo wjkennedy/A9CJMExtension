@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>CJM Options</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 20px; max-width: 720px; }
+    label { display: block; margin-top: 12px; font-weight: 600; }
+    input, textarea { width: 100%; padding: 8px; font-family: monospace; }
+    small { color: #555; }
+    .actions { margin-top: 16px; }
+    button { padding: 8px 12px; }
+  </style>
+  <script defer src="options.js"></script>
+</head>
+<body>
+  <h2>Customer Journey Mapper – Options</h2>
+  <p>Configure Jira integration and redaction rules.</p>
+
+  <label>Jira Base URL
+    <input id="baseUrl" placeholder="https://your-domain.atlassian.net" />
+  </label>
+  <label>Project Key
+    <input id="projectKey" placeholder="ABC" />
+  </label>
+  <label>Issue Type for Journey
+    <input id="issueTypeName" placeholder="customer journey map" />
+  </label>
+  <label>Subtask/Bug Issue Type
+    <input id="subtaskTypeName" placeholder="Bug" />
+  </label>
+  <label>Jira Email/Username
+    <input id="email" />
+  </label>
+  <label>Jira API Token
+    <input id="apiToken" type="password" />
+  </label>
+  <label>Redaction Patterns (regex, one per line)
+    <textarea id="redactPatterns" rows="5" placeholder="password=([^&]+)
+Bearer [A-Za-z0-9\._-]+"></textarea>
+  </label>
+
+  <h3>Capture Controls</h3>
+  <label>Allowed Domains (one per line)
+    <textarea id="allowlist" rows="4" placeholder="example.com
+*.internal.example.com"></textarea>
+  </label>
+  <label>
+    <input id="preferDevtools" type="checkbox" /> Prefer DevTools network capture when DevTools is open
+  </label>
+
+  <h3>Jira Entity Properties</h3>
+  <label>
+    <input id="enableProps" type="checkbox" /> Enable writing Jira issue entity properties
+  </label>
+  <label>Parent Property Key
+    <input id="propsKey" placeholder="cjm.session" />
+  </label>
+  <label>Failure Property Key
+    <input id="failurePropsKey" placeholder="cjm.failure" />
+  </label>
+
+  <h3>QR Code</h3>
+  <label>
+    <input id="enableExternalQr" type="checkbox" /> Use external QR image service (recommended off for strict privacy)
+  </label>
+
+  <h3>Forge Control Plane</h3>
+  <label>
+    <input id="notifyForge" type="checkbox" /> Notify Forge control plane after Jira submission
+  </label>
+  <label>Forge Webhook URL
+    <input id="forgeWebhookUrl" placeholder="https://your-forge-app.atlassian.net/gateway/api/..." />
+  </label>
+  <label>Forge Webhook Secret (Bearer)
+    <input id="forgeWebhookSecret" type="password" />
+  </label>
+  <label>QR Service Template
+    <input id="qrTemplate" placeholder="https://api.qrserver.com/v1/create-qr-code/?size=320x320&data={data}" />
+    <small>Template must include {data} placeholder. It will be replaced with the Jira browse URL.</small>
+  </label>
+
+  <div class="actions">
+    <button id="save">Save</button>
+    <span id="status"></span>
+  </div>
+</body>
+</html>

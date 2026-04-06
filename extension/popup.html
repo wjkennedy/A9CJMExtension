@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>CJM</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 10px; width: 280px; }
+    button { margin: 4px 0; width: 100%; padding: 8px; }
+    .row { display: flex; gap: 6px; }
+    .row button { flex: 1; }
+    small { color: #555; }
+  </style>
+  <script defer src="popup.js"></script>
+  </head>
+<body>
+  <h3>Customer Journey Mapper</h3>
+  <div id="state"><small>Idle</small></div>
+  <div class="row">
+    <button id="start">Start</button>
+    <button id="pause">Pause</button>
+  </div>
+  <div class="row">
+    <button id="mark-success">Mark Success</button>
+    <button id="mark-failure">Mark Failure</button>
+  </div>
+  <button id="screenshot">Capture Screenshot</button>
+  <button id="stop">Stop & Export</button>
+  <hr />
+  <div id="qrSection" style="display:none">
+    <div class="row">
+      <button id="show-qr">Show QR</button>
+      <button id="copy-link">Copy Link</button>
+    </div>
+    <small id="runId"></small>
+    <div style="text-align:center;margin-top:8px">
+      <img id="qrImg" alt="QR" style="max-width:100%" />
+    </div>
+  </div>
+  <hr />
+  <button id="jira">Submit to Jira</button>
+  <div class="row">
+    <a id="open-options" href="#">Options</a>
+    <small style="margin-left:auto">v0.1.0</small>
+  </div>
+</body>
+</html>
